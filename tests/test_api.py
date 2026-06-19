@@ -18,7 +18,7 @@ def test_generate_endpoint():
     mock_response = EmailResponse(
         subject_line="Test Subject",
         body="Dear Team,\n\nTest body.\n\nBest,\nName",
-        model_used="gemini",
+        model_used="llama-70b",
         generation_time=1.5,
     )
 
@@ -34,20 +34,20 @@ def test_generate_endpoint():
         assert response.status_code == 200
         data = response.json()
         assert data["subject_line"] == "Test Subject"
-        assert data["model_used"] == "gemini"
+        assert data["model_used"] == "llama-70b"
 
 
 def test_generate_with_model_param():
     mock_response = EmailResponse(
-        subject_line="Groq Subject",
+        subject_line="Llama Subject",
         body="Hey,\n\nTest.\n\nCheers",
-        model_used="groq",
+        model_used="llama-8b",
         generation_time=0.8,
     )
 
     with patch("src.api.routes.generate_email", return_value=mock_response):
         response = client.post(
-            "/generate?model=groq",
+            "/generate?model=llama-8b",
             json={
                 "intent": "Test",
                 "key_facts": ["Fact"],
@@ -55,7 +55,7 @@ def test_generate_with_model_param():
             },
         )
         assert response.status_code == 200
-        assert response.json()["model_used"] == "groq"
+        assert response.json()["model_used"] == "llama-8b"
 
 
 def test_generate_invalid_tone():

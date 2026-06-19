@@ -1,9 +1,8 @@
 __pycache__/
 *.pyc
 .env
-results/*.json
-results/*.csv
 .venv/
 *.egg-info/
 dist/
 build/
+docs/

@@ -1,7 +1,6 @@
 # src/generator/engine.py
 import time
 
-from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_groq import ChatGroq
 from langchain_core.messages import HumanMessage, AIMessage, SystemMessage
 
@@ -9,22 +8,21 @@ from src.config import settings
 from src.generator.models import EmailRequest, EmailResponse, Tone
 from src.generator.prompts import build_prompt_messages
 
+MODEL_MAP = {
+    "llama-70b": "llama-3.3-70b-versatile",
+    "llama-8b": "llama-3.1-8b-instant",
+}
+
 
 def get_model(model_name: str):
-    if model_name == "gemini":
-        return ChatGoogleGenerativeAI(
-            model="gemini-2.0-flash",
-            google_api_key=settings.google_api_key,
-            temperature=0.7,
-        )
-    elif model_name == "groq":
+    if model_name in MODEL_MAP:
         return ChatGroq(
-            model="llama-3.3-70b-versatile",
+            model=MODEL_MAP[model_name],
             groq_api_key=settings.groq_api_key,
             temperature=0.7,
         )
     else:
-        raise ValueError(f"Unknown model: {model_name}")
+        raise ValueError(f"Unknown model: {model_name}. Choose from: {list(MODEL_MAP.keys())}")
 
 
 def _tuples_to_messages(tuples: list[tuple[str, str]]):
@@ -53,16 +51,31 @@ def _parse_email_output(raw: str) -> tuple[str, str]:
     return subject, body
 
 
-def generate_email(request: EmailRequest, model_name: str = "gemini") -> EmailResponse:
-    model = get_model(model_name)
+def generate_email(request: EmailRequest, model_name: str = "llama-70b", max_retries: int = 3) -> EmailResponse:
     prompt_tuples = build_prompt_messages(request.intent, request.key_facts, request.tone)
     messages = _tuples_to_messages(prompt_tuples)
 
     start = time.time()
-    result = model.invoke(messages)
+    for attempt in range(max_retries):
+        try:
+            model = get_model(model_name)
+            result = model.invoke(messages)
+            break
+        except Exception as e:
+            if "429" in str(e) or "rate" in str(e).lower():
+                wait = 10 * (attempt + 1)
+                print(f"    Rate limited, waiting {wait}s (attempt {attempt + 1}/{max_retries})...")
+                time.sleep(wait)
+                if attempt == max_retries - 1:
+                    raise
+            else:
+                raise
     elapsed = time.time() - start
 
-    subject, body = _parse_email_output(result.content)
+    content = result.content
+    if isinstance(content, list):
+        content = "\n".join(str(c) for c in content)
+    subject, body = _parse_email_output(content)
 
     return EmailResponse(
         subject_line=subject,

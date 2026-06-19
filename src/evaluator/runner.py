@@ -28,7 +28,7 @@ def load_references() -> list[dict]:
 
 def run_evaluation(models: list[str] = None) -> dict:
     if models is None:
-        models = ["gemini", "groq"]
+        models = ["llama-70b", "llama-8b"]
 
     scenarios = load_scenarios()
     references = load_references()

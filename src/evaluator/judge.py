@@ -1,17 +1,40 @@
 # src/evaluator/judge.py
 import json
 import re
-from langchain_google_genai import ChatGoogleGenerativeAI
+import time
+from langchain_groq import ChatGroq
 from langchain_core.messages import HumanMessage, SystemMessage
 from src.config import settings
 
 
 def get_judge_model():
-    return ChatGoogleGenerativeAI(
-        model="gemini-2.0-flash",
-        google_api_key=settings.google_api_key,
+    return ChatGroq(
+        model="llama-3.3-70b-versatile",
+        groq_api_key=settings.groq_api_key,
         temperature=0.0,
     )
+
+
+def _get_content(result) -> str:
+    content = result.content
+    if isinstance(content, list):
+        content = "\n".join(str(c) for c in content)
+    return content
+
+
+def _invoke_with_retry(model, messages, max_retries=3):
+    for attempt in range(max_retries):
+        try:
+            return model.invoke(messages)
+        except Exception as e:
+            if "429" in str(e) or "rate" in str(e).lower():
+                wait = 10 * (attempt + 1)
+                print(f"    Judge rate limited, waiting {wait}s...")
+                time.sleep(wait)
+                if attempt == max_retries - 1:
+                    raise
+            else:
+                raise
 
 
 def judge_fact_inclusion(email_body: str, key_facts: list[str]) -> float:
@@ -31,13 +54,13 @@ Facts to check:
 
 Respond with ONLY a JSON object: {{"results": [true/false for each fact]}}"""
 
-    result = model.invoke([
+    result = _invoke_with_retry(model, [
         SystemMessage(content="You are a precise evaluation judge. Respond only with valid JSON."),
         HumanMessage(content=prompt),
     ])
 
     try:
-        cleaned = re.sub(r"```json\s*|\s*```", "", result.content.strip())
+        cleaned = re.sub(r"```json\s*|\s*```", "", _get_content(result).strip())
         data = json.loads(cleaned)
         results = data["results"]
         return sum(1 for r in results if r) / len(key_facts)
@@ -60,13 +83,13 @@ Consider: word choice, formality level, urgency signals, emotional register.
 
 Respond with ONLY a JSON object: {{"score": <1-5>, "reasoning": "<brief explanation>"}}"""
 
-    result = model.invoke([
+    result = _invoke_with_retry(model, [
         SystemMessage(content="You are a precise evaluation judge. Respond only with valid JSON."),
         HumanMessage(content=prompt),
     ])
 
     try:
-        cleaned = re.sub(r"```json\s*|\s*```", "", result.content.strip())
+        cleaned = re.sub(r"```json\s*|\s*```", "", _get_content(result).strip())
         data = json.loads(cleaned)
         return (data["score"] - 1) / 4  # normalize 1-5 to 0-1
     except (json.JSONDecodeError, KeyError):
@@ -87,13 +110,13 @@ Consider: Is the purpose immediately clear? Are sentences direct? Is there unnec
 
 Respond with ONLY a JSON object: {{"score": <1-5>, "reasoning": "<brief explanation>"}}"""
 
-    result = model.invoke([
+    result = _invoke_with_retry(model, [
         SystemMessage(content="You are a precise evaluation judge. Respond only with valid JSON."),
         HumanMessage(content=prompt),
     ])
 
     try:
-        cleaned = re.sub(r"```json\s*|\s*```", "", result.content.strip())
+        cleaned = re.sub(r"```json\s*|\s*```", "", _get_content(result).strip())
         data = json.loads(cleaned)
         return (data["score"] - 1) / 4
     except (json.JSONDecodeError, KeyError):

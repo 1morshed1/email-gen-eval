@@ -1,0 +1,21 @@
+model,scenario_id,intent,tone,fact_inclusion_score,tone_alignment_score,structure_conciseness_score,average_score,generation_time
+llama-70b,1,Follow up after a job interview,formal,0.6667,1.0,0.85,0.8389,0.959
+llama-70b,2,Request a deadline extension for a project,formal,1.0,1.0,1.0,1.0,0.927
+llama-70b,3,Apologize for missing a meeting,empathetic,1.0,1.0,0.95,0.9833,0.744
+llama-70b,4,Announce a team lunch to celebrate a product launch,casual,1.0,1.0,1.0,1.0,0.562
+llama-70b,5,Escalate an unresolved support ticket to a manager,urgent,1.0,1.0,0.95,0.9833,0.931
+llama-70b,6,Welcome a new team member to the company,casual,0.6667,0.75,0.8,0.7389,0.649
+llama-70b,7,Request feedback on a draft proposal,formal,1.0,1.0,0.8,0.9333,0.568
+llama-70b,8,Notify clients about scheduled system maintenance,formal,1.0,1.0,0.8,0.9333,1.067
+llama-70b,9,Express condolences to a colleague who lost a family member,empathetic,1.0,1.0,0.9,0.9667,3.09
+llama-70b,10,Remind the team about an upcoming compliance training deadline,urgent,1.0,0.75,0.85,0.8667,3.082
+llama-8b,1,Follow up after a job interview,formal,0.6667,1.0,1.0,0.8889,0.39
+llama-8b,2,Request a deadline extension for a project,formal,1.0,1.0,0.8,0.9333,0.409
+llama-8b,3,Apologize for missing a meeting,empathetic,1.0,1.0,0.95,0.9833,0.358
+llama-8b,4,Announce a team lunch to celebrate a product launch,casual,1.0,1.0,1.0,1.0,0.386
+llama-8b,5,Escalate an unresolved support ticket to a manager,urgent,1.0,0.75,0.95,0.9,0.445
+llama-8b,6,Welcome a new team member to the company,casual,0.6667,1.0,0.85,0.8389,0.396
+llama-8b,7,Request feedback on a draft proposal,formal,1.0,1.0,0.7,0.9,0.477
+llama-8b,8,Notify clients about scheduled system maintenance,formal,1.0,1.0,0.8,0.9333,0.38
+llama-8b,9,Express condolences to a colleague who lost a family member,empathetic,1.0,1.0,0.95,0.9833,0.444
+llama-8b,10,Remind the team about an upcoming compliance training deadline,urgent,1.0,0.75,0.95,0.9,0.381

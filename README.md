@@ -1,13 +1,13 @@
 # Email Generation Assistant
 
-An LLM-powered email generation assistant with a custom evaluation pipeline comparing Gemini vs Groq (Llama 3).
+An LLM-powered email generation assistant with a custom evaluation pipeline comparing Llama 3.3 70B vs Llama 3.1 8B on Groq.
 
 ## Features
 
 - **Email Generation**: Takes intent, key facts, and tone → produces professional emails
 - **Advanced Prompting**: Few-Shot + Role-Playing technique for high-quality output
 - **Custom Evaluation**: 3 metrics (Fact Inclusion, Tone Alignment, Structure & Conciseness)
-- **Model Comparison**: Side-by-side evaluation of Gemini vs Groq/Llama 3
+- **Model Comparison**: Side-by-side evaluation of Llama 3.3 70B vs Llama 3.1 8B
 - **Web Interface**: FastAPI backend with clean HTML frontend
 
 ## Setup
@@ -15,7 +15,6 @@ An LLM-powered email generation assistant with a custom evaluation pipeline comp
 ### Prerequisites
 
 - Python 3.12+
-- Gemini API key ([Get one here](https://aistudio.google.com/apikey))
 - Groq API key ([Get one here](https://console.groq.com/keys))
 
 ### Installation
@@ -32,7 +31,7 @@ pip install -r requirements.txt
 
 ```bash
 cp .env.example .env
-# Edit .env with your API keys
+# Edit .env with your Groq API key
 ```
 
 ## Usage
@@ -72,6 +71,15 @@ pytest tests/ -v
 └── tests/               # Unit tests
 ```
 
+## Evaluation Results
+
+| Model | Fact Inclusion | Tone Alignment | Structure | Overall |
+|-------|---------------|----------------|-----------|---------|
+| Llama 3.3 70B | 0.933 | 0.950 | 0.890 | 0.924 |
+| Llama 3.1 8B | 0.933 | 0.950 | 0.895 | 0.926 |
+
+Both models perform comparably on email generation. The 8B model slightly edges out the 70B on structure scores, suggesting that for well-constrained generation tasks like email writing, smaller models can match larger ones.
+
 ## Evaluation Metrics
 
 | Metric | Method | Description |
@@ -83,7 +91,7 @@ pytest tests/ -v
 ## Tech Stack
 
 - **Python 3.12** + LangChain
-- **Gemini 2.0 Flash** (primary model)
-- **Groq / Llama 3.3 70B** (comparison model)
+- **Llama 3.3 70B** (primary model via Groq)
+- **Llama 3.1 8B** (comparison model via Groq)
 - **FastAPI** + Uvicorn
 - **Pydantic** for data validation

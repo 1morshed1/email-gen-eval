@@ -7,5 +7,5 @@ router = APIRouter()
 
 
 @router.post("/generate", response_model=EmailResponse)
-async def generate(request: EmailRequest, model: str = Query(default="gemini")):
+async def generate(request: EmailRequest, model: str = Query(default="llama-70b")):
     return generate_email(request, model_name=model)
