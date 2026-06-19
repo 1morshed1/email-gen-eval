@@ -1,1 +1,237 @@
-<!DOCTYPE html><html><head><title>Email Gen</title></head><body><h1>Email Generation Assistant</h1></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Generation Assistant</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: #1a1a2e;
+        }
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            margin-bottom: 1.5rem;
+        }
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #444;
+        }
+        textarea, select, input[type="text"] {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            font-family: inherit;
+        }
+        textarea { resize: vertical; min-height: 80px; }
+        .facts-container { margin-bottom: 1rem; }
+        .fact-row {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .fact-row input { flex: 1; margin-bottom: 0; }
+        .btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        .btn-primary {
+            background: #1a1a2e;
+            color: white;
+            padding: 0.75rem 2rem;
+            font-size: 1rem;
+        }
+        .btn-primary:hover { background: #16213e; }
+        .btn-primary:disabled { background: #999; cursor: not-allowed; }
+        .btn-secondary {
+            background: #e8e8e8;
+            color: #333;
+        }
+        .btn-danger {
+            background: #ff4444;
+            color: white;
+            padding: 0.3rem 0.6rem;
+            font-size: 0.8rem;
+        }
+        .controls {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        .model-select {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        .model-select select { width: auto; margin-bottom: 0; }
+        #result { display: none; }
+        #result h2 { margin-bottom: 1rem; color: #1a1a2e; }
+        .email-subject {
+            font-weight: 700;
+            font-size: 1.1rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid #eee;
+            margin-bottom: 1rem;
+        }
+        .email-body { white-space: pre-wrap; line-height: 1.8; }
+        .meta {
+            margin-top: 1rem;
+            padding-top: 0.75rem;
+            border-top: 1px solid #eee;
+            color: #888;
+            font-size: 0.85rem;
+        }
+        .spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #ddd;
+            border-top-color: #1a1a2e;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin-right: 0.5rem;
+            vertical-align: middle;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .error { color: #ff4444; font-weight: 600; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Email Generation Assistant</h1>
+
+        <div class="card">
+            <label for="intent">Email Intent</label>
+            <textarea id="intent" placeholder="e.g., Follow up after a client meeting"></textarea>
+
+            <label>Key Facts</label>
+            <div class="facts-container" id="facts">
+                <div class="fact-row">
+                    <input type="text" placeholder="e.g., Met on June 10th" class="fact-input">
+                    <button class="btn btn-danger" onclick="removeFact(this)">&#10005;</button>
+                </div>
+            </div>
+            <button class="btn btn-secondary" onclick="addFact()">+ Add Fact</button>
+
+            <br><br>
+            <label for="tone">Tone</label>
+            <select id="tone">
+                <option value="formal">Formal</option>
+                <option value="casual">Casual</option>
+                <option value="urgent">Urgent</option>
+                <option value="empathetic">Empathetic</option>
+            </select>
+
+            <div class="model-select">
+                <label for="model" style="margin-bottom:0">Model:</label>
+                <select id="model">
+                    <option value="gemini">Gemini</option>
+                    <option value="groq">Groq (Llama 3)</option>
+                </select>
+            </div>
+
+            <button class="btn btn-primary" id="generateBtn" onclick="generate()">Generate Email</button>
+        </div>
+
+        <div class="card" id="result">
+            <h2>Generated Email</h2>
+            <div class="email-subject" id="emailSubject"></div>
+            <div class="email-body" id="emailBody"></div>
+            <div class="meta" id="emailMeta"></div>
+        </div>
+    </div>
+
+    <script>
+        function addFact() {
+            const container = document.getElementById('facts');
+            const row = document.createElement('div');
+            row.className = 'fact-row';
+            row.innerHTML = '<input type="text" placeholder="Add another fact..." class="fact-input"><button class="btn btn-danger" onclick="removeFact(this)">&#10005;</button>';
+            container.appendChild(row);
+            row.querySelector('input').focus();
+        }
+
+        function removeFact(btn) {
+            const container = document.getElementById('facts');
+            if (container.children.length > 1) {
+                btn.parentElement.remove();
+            }
+        }
+
+        async function generate() {
+            const intent = document.getElementById('intent').value.trim();
+            const facts = [...document.querySelectorAll('.fact-input')]
+                .map(i => i.value.trim())
+                .filter(v => v);
+            const tone = document.getElementById('tone').value;
+            const model = document.getElementById('model').value;
+
+            if (!intent) { alert('Please enter an email intent.'); return; }
+            if (facts.length === 0) { alert('Please add at least one key fact.'); return; }
+
+            const btn = document.getElementById('generateBtn');
+            btn.disabled = true;
+            btn.innerHTML = '<span class="spinner"></span>Generating...';
+
+            const resultDiv = document.getElementById('result');
+            resultDiv.style.display = 'none';
+
+            try {
+                const res = await fetch('/generate?model=' + model, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ intent: intent, key_facts: facts, tone: tone }),
+                });
+
+                if (!res.ok) {
+                    const err = await res.json();
+                    throw new Error(err.detail || 'Generation failed');
+                }
+
+                const data = await res.json();
+
+                document.getElementById('emailSubject').textContent = 'Subject: ' + data.subject_line;
+                document.getElementById('emailBody').textContent = data.body;
+                document.getElementById('emailMeta').textContent =
+                    'Model: ' + data.model_used + ' | Generation time: ' + data.generation_time + 's';
+
+                resultDiv.style.display = 'block';
+                resultDiv.scrollIntoView({ behavior: 'smooth' });
+            } catch (err) {
+                resultDiv.style.display = 'block';
+                resultDiv.innerHTML = '<p class="error">Error: ' + err.message + '</p>';
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Generate Email';
+            }
+        }
+    </script>
+</body>
+</html>
