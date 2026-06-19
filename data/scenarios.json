@@ -1,0 +1,103 @@
+[
+  {
+    "id": 1,
+    "intent": "Follow up after a job interview",
+    "key_facts": [
+      "Interviewed on June 10th for Senior Developer role",
+      "Met with CTO Sarah Chen",
+      "Discussed microservices migration project"
+    ],
+    "tone": "formal"
+  },
+  {
+    "id": 2,
+    "intent": "Request a deadline extension for a project",
+    "key_facts": [
+      "Project Orion was due July 1st",
+      "Team lost two developers last week",
+      "Requesting two-week extension to July 15th"
+    ],
+    "tone": "formal"
+  },
+  {
+    "id": 3,
+    "intent": "Apologize for missing a meeting",
+    "key_facts": [
+      "Missed the quarterly review on Monday",
+      "Had a family emergency",
+      "Would like to reschedule this week"
+    ],
+    "tone": "empathetic"
+  },
+  {
+    "id": 4,
+    "intent": "Announce a team lunch to celebrate a product launch",
+    "key_facts": [
+      "Product Beta launched successfully",
+      "Lunch at Napoli's restaurant on Friday at noon",
+      "Company is covering the cost"
+    ],
+    "tone": "casual"
+  },
+  {
+    "id": 5,
+    "intent": "Escalate an unresolved support ticket to a manager",
+    "key_facts": [
+      "Ticket #4892 open for 3 weeks",
+      "Client Acme Corp losing $10K per day",
+      "Previous two responses did not resolve the issue"
+    ],
+    "tone": "urgent"
+  },
+  {
+    "id": 6,
+    "intent": "Welcome a new team member to the company",
+    "key_facts": [
+      "New hire is Alex Rivera starting Monday",
+      "Joining the Data Engineering team",
+      "Previously worked at Netflix"
+    ],
+    "tone": "casual"
+  },
+  {
+    "id": 7,
+    "intent": "Request feedback on a draft proposal",
+    "key_facts": [
+      "Proposal for the AWS migration project",
+      "Estimated budget is $250K",
+      "Need feedback by Wednesday",
+      "Attached the document as PDF"
+    ],
+    "tone": "formal"
+  },
+  {
+    "id": 8,
+    "intent": "Notify clients about scheduled system maintenance",
+    "key_facts": [
+      "Maintenance window: Saturday 2am-6am EST",
+      "Services will be intermittently unavailable",
+      "No action required from clients"
+    ],
+    "tone": "formal"
+  },
+  {
+    "id": 9,
+    "intent": "Express condolences to a colleague who lost a family member",
+    "key_facts": [
+      "Colleague's father passed away",
+      "The team is sending flowers",
+      "Offering flexible time off"
+    ],
+    "tone": "empathetic"
+  },
+  {
+    "id": 10,
+    "intent": "Remind the team about an upcoming compliance training deadline",
+    "key_facts": [
+      "Annual cybersecurity training due by June 30",
+      "Only 60% of team has completed it",
+      "Non-completion will be reported to HR"
+    ],
+    "tone": "urgent"
+  }
+]

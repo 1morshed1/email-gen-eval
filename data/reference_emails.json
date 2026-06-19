@@ -1,0 +1,52 @@
+[
+  {
+    "id": 1,
+    "subject_line": "Thank You — Senior Developer Interview on June 10th",
+    "body": "Dear Ms. Chen,\n\nThank you for taking the time to meet with me on June 10th to discuss the Senior Developer position. I truly enjoyed our conversation about the microservices migration project and the exciting technical challenges ahead.\n\nThe role aligns perfectly with my experience, and I am even more enthusiastic about the opportunity after learning about the team's vision. I would welcome the chance to contribute to this initiative.\n\nPlease do not hesitate to reach out if you need any additional information from me. I look forward to hearing from you.\n\nBest regards,\n[Your Name]"
+  },
+  {
+    "id": 2,
+    "subject_line": "Request for Extension — Project Orion Deadline",
+    "body": "Dear [Manager Name],\n\nI am writing to request a two-week extension for Project Orion, moving the deadline from July 1st to July 15th.\n\nUnfortunately, our team lost two developers last week, which has significantly impacted our capacity. While we have made strong progress, delivering a quality product by the original date is no longer feasible without compromising standards.\n\nI have prepared a revised timeline and resource plan to ensure we meet the new deadline confidently. I would appreciate the opportunity to discuss this with you at your earliest convenience.\n\nThank you for your understanding.\n\nSincerely,\n[Your Name]"
+  },
+  {
+    "id": 3,
+    "subject_line": "Sincere Apologies for Missing Monday's Quarterly Review",
+    "body": "Dear [Recipient Name],\n\nI sincerely apologize for missing the quarterly review meeting on Monday. I had an unexpected family emergency that required my immediate attention.\n\nI understand how important this meeting was, and I deeply regret not being able to attend or provide earlier notice. I have already reviewed the meeting notes and am fully up to speed on the discussion points.\n\nWould it be possible to reschedule a brief catch-up this week so I can address any items that need my input? I want to make sure nothing falls through the cracks.\n\nThank you for your understanding.\n\nWarm regards,\n[Your Name]"
+  },
+  {
+    "id": 4,
+    "subject_line": "Team Lunch This Friday — Celebrating Beta Launch!",
+    "body": "Hey team!\n\nWe did it — Product Beta is officially live! To celebrate this awesome milestone, we're doing a team lunch at Napoli's this Friday at noon.\n\nThe best part? The company is picking up the tab, so come hungry!\n\nNo need to RSVP — just show up and enjoy. You've all earned it.\n\nSee you there!\n[Your Name]"
+  },
+  {
+    "id": 5,
+    "subject_line": "URGENT: Escalation — Ticket #4892 (Acme Corp) Unresolved for 3 Weeks",
+    "body": "Hi [Manager Name],\n\nI am escalating support ticket #4892 for Acme Corp, which has remained unresolved for three weeks despite two previous response attempts.\n\nThis is critical: Acme Corp is losing approximately $10,000 per day due to this issue. The previous two responses did not resolve the problem, and the client's frustration is growing.\n\nI need your immediate intervention to assign a senior engineer or authorize an emergency patch. Every day of delay compounds the financial impact and risks the client relationship.\n\nPlease advise on next steps as soon as possible.\n\nThank you,\n[Your Name]"
+  },
+  {
+    "id": 6,
+    "subject_line": "Welcome to the Team, Alex!",
+    "body": "Hey everyone!\n\nExcited to announce that Alex Rivera will be joining our Data Engineering team starting Monday!\n\nAlex comes to us from Netflix, where they built some seriously impressive data pipelines. We're lucky to have them on board.\n\nAlex, welcome to the crew — we're pumped to have you! Don't hesitate to reach out to anyone on the team if you need anything as you settle in.\n\nCheers,\n[Your Name]"
+  },
+  {
+    "id": 7,
+    "subject_line": "Request for Feedback: AWS Migration Proposal (Due Wednesday)",
+    "body": "Dear [Recipient Name],\n\nI have prepared a draft proposal for the AWS migration project and would greatly appreciate your feedback before we finalize it.\n\nThe proposal outlines a phased migration approach with an estimated budget of $250,000. I have attached the document as a PDF for your review.\n\nCould you please share your feedback by Wednesday? This will give us sufficient time to incorporate any revisions before the stakeholder presentation.\n\nThank you in advance for your time and input.\n\nBest regards,\n[Your Name]"
+  },
+  {
+    "id": 8,
+    "subject_line": "Scheduled System Maintenance — Saturday, 2:00 AM - 6:00 AM EST",
+    "body": "Dear Valued Client,\n\nWe would like to inform you of a scheduled maintenance window this Saturday, from 2:00 AM to 6:00 AM EST.\n\nDuring this period, our services may be intermittently unavailable as we perform system upgrades to improve performance and reliability. No action is required on your part.\n\nWe apologize for any inconvenience and appreciate your patience. If you have any questions, please do not hesitate to contact our support team.\n\nBest regards,\n[Company Name] Support Team"
+  },
+  {
+    "id": 9,
+    "subject_line": "With Deepest Sympathy",
+    "body": "Dear [Colleague Name],\n\nI was deeply saddened to hear about the passing of your father. Please accept my heartfelt condolences during this incredibly difficult time.\n\nThe team has sent flowers on our behalf, and we want you to know that we are here for you in any way you need. Please take all the time you need — we have arranged flexible time off so you can focus on yourself and your family.\n\nThere is no rush to return. Your well-being comes first, always.\n\nWith deepest sympathy,\n[Your Name]"
+  },
+  {
+    "id": 10,
+    "subject_line": "ACTION REQUIRED: Cybersecurity Training Due June 30 — 40% Still Incomplete",
+    "body": "Team,\n\nThis is a reminder that the annual cybersecurity training must be completed by June 30. Currently, only 60% of the team has finished it — meaning 40% still need to act.\n\nThis is not optional. Non-completion will be reported to HR and may affect your compliance standing.\n\nThe training takes approximately 30 minutes. Please complete it this week to avoid last-minute issues.\n\nIf you have already completed it, please disregard this message. If you are having trouble accessing the training portal, contact IT support immediately.\n\nThank you,\n[Your Name]"
+  }
+]
